@@ -1,26 +1,44 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Design tokens taken from the Figma export (Homepage - Desktop 1600). */
+@theme {
+  --color-gold: #c9a036; /* buttons, outlines */
+  --color-gold-dark: #b89433; /* gold text, eyebrows */
+  --color-gold-soft: #c5a55a; /* prices, accents */
+  --color-gold-hover: #b08a2c;
+  --color-ink: #1b1a18;
+  --color-ink-2: #0f0f0f;
+  --color-muted: #6c6660;
+  --color-stone: #9c948c;
+  --color-line: #e7e6e4;
+  --color-line-2: #e7e5e4;
+  --color-cream: #faf5eb;
+  --color-cream-2: #fbf7ee;
+  --color-night: #1a1918;
+  --color-gray-900: #111827;
+  --color-gray-500: #6b7280;
+  --color-gray-200: #e5e7eb;
+  --color-gray-50: #f9fafb;
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-inter: var(--font-inter-raw), ui-sans-serif, system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #ffffff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
