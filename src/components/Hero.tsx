@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { CalendarDays, Clock3, Hourglass, Plus, Route, ShieldCheck, UserRound, X } from "lucide-react";
 import { images } from "@/lib/images";
@@ -40,6 +41,7 @@ function PickerField({ id, kind, initial, className }: { id: string; kind: "date
   return (
     <input
       id={id}
+      data-value={raw}
       type={editing ? kind : "text"}
       className={className}
       value={editing ? raw : fmt(raw)}
@@ -61,9 +63,42 @@ function Row({ icon, children, last = false }: { icon: React.ReactNode; children
 }
 
 function BookingWidget() {
+  const router = useRouter();
   const [mode, setMode] = useState<Mode>("One-way");
   const [stops, setStops] = useState<number[]>([]);
   const [returnTrip, setReturnTrip] = useState(false);
+
+  /** "Multiday" opens the multi-day planner, carrying over what's already filled in. */
+  const selectMode = (m: Mode) => {
+    if (m !== "Multiday") return setMode(m);
+    const q = new URLSearchParams();
+    const pickup = (document.getElementById("pickup") as HTMLInputElement | null)?.value;
+    const pax = (document.getElementById("pax") as HTMLSelectElement | null)?.value.split("-")[0];
+    if (pickup) q.set("pickup", pickup);
+    if (pax) q.set("pax", pax);
+    router.push(`/booking/multi-day?${q.toString()}`);
+  };
+
+  /** One-way "Get Pricing" opens vehicle selection with the journey details. */
+  const getPricing = () => {
+    if (mode !== "One-way") return;
+    const val = (id: string) => (document.getElementById(id) as HTMLInputElement | HTMLSelectElement | null)?.value.trim() ?? "";
+    const raw = (id: string) => (document.getElementById(id) as HTMLInputElement | null)?.dataset.value ?? "";
+    const pickup = val("pickup");
+    const dropoff = val("dropoff");
+    if (!pickup || !dropoff) {
+      document.getElementById(pickup ? "dropoff" : "pickup")?.focus();
+      return;
+    }
+    const [pax, bags] = val("pax").split("-");
+    const q = new URLSearchParams({ pickup, dropoff, date: raw("date"), time: raw("time"), pax, bags });
+    stops.forEach((id) => {
+      const stop = val(`stop-${id}`);
+      if (stop) q.append("stop", stop);
+    });
+    if (returnTrip) q.set("return", "1");
+    router.push(`/booking/transfer?${q.toString()}`);
+  };
 
   return (
     <div id="book" className="w-full max-w-[358px]">
@@ -73,7 +108,7 @@ function BookingWidget() {
           <button
             key={m}
             type="button"
-            onClick={() => setMode(m)}
+            onClick={() => selectMode(m)}
             style={{ width: w }}
             className={`h-[28px] rounded-[14px] text-[12px] font-medium tracking-[-0.01em] text-white transition ${
               mode === m ? "border border-white/10 bg-white/25" : "border border-transparent hover:bg-white/10"
@@ -86,7 +121,10 @@ function BookingWidget() {
 
       {/* Card: design 357x452 at (1066.5,198.5), radius 19.5 */}
       <form
-        onSubmit={(e) => e.preventDefault()}
+        onSubmit={(e) => {
+          e.preventDefault();
+          getPricing();
+        }}
         className="relative mt-[12px] rounded-[20px] border border-white bg-white/[0.08] px-[29px] pb-[34px] pt-[34px] backdrop-blur-[30px]"
       >
         <Row icon={<ShieldCheck size={18} />}>
