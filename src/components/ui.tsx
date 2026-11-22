@@ -1,65 +1,87 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Car } from "lucide-react";
+import { Car } from "lucide-react";
 import type { ReactNode } from "react";
 
+/**
+ * Layout values come from the Figma export "Homepage - Desktop (1600)".
+ * Content column: 1280px (x 160 → 1440 on a 1600px canvas).
+ */
 export function Container({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`mx-auto w-full max-w-[1152px] px-4 sm:px-6 xl:px-0 ${className}`}>{children}</div>;
+  // 1328 = 1280 content + 2×24 padding, so the 1280 column never forces a horizontal scrollbar.
+  return <div className={`mx-auto w-full max-w-[1328px] px-4 sm:px-6 ${className}`}>{children}</div>;
 }
 
 export function Eyebrow({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
-    <p className={`text-[11px] font-semibold uppercase tracking-[0.2em] text-gold ${className}`}>{children}</p>
+    <p className={`text-[13px] font-semibold uppercase leading-[16px] tracking-[0.2em] text-gold-dark ${className}`}>
+      {children}
+    </p>
   );
 }
 
-export function SectionHeading({
+/**
+ * Standard section header (Fleet, Services, Routes, Blog): eyebrow 13/16, title 32/40, subtitle 18/26,
+ * with an optional action button aligned 28px below the eyebrow.
+ */
+export function SectionHeader({
   eyebrow,
   title,
   text,
   action,
   dark = false,
-  center = false,
+  titleExtra,
 }: {
   eyebrow: string;
   title: ReactNode;
   text?: ReactNode;
   action?: ReactNode;
   dark?: boolean;
-  center?: boolean;
+  titleExtra?: ReactNode;
 }) {
   return (
-    <div
-      className={`flex flex-col gap-6 md:flex-row md:items-end md:justify-between ${
-        center ? "items-center text-center md:flex-col md:items-center" : ""
-      }`}
-    >
-      <div className={center ? "max-w-2xl" : ""}>
+    <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
+      <div>
         <Eyebrow>{eyebrow}</Eyebrow>
-        <h2
-          className={`mt-3 text-3xl font-semibold tracking-tight md:text-[34px] ${dark ? "text-white" : "text-ink"}`}
-        >
-          {title}
-        </h2>
-        {text && <p className={`mt-3 text-[15px] ${dark ? "text-white/60" : "text-muted"}`}>{text}</p>}
+        <div className="mt-[13px] flex flex-wrap items-center gap-x-[3px]">
+          <h2
+            className={`text-[28px] font-semibold leading-[36px] tracking-[-0.01em] md:text-[32px] md:leading-[40px] md:tracking-normal ${
+              dark ? "text-white" : "text-ink-2"
+            }`}
+          >
+            {title}
+          </h2>
+          {titleExtra}
+        </div>
+        {text && (
+          <p
+            className={`mt-[15px] text-[16px] leading-[24px] md:text-[18px] md:leading-[26px] ${
+              dark ? "text-[#999999]" : "text-muted"
+            }`}
+          >
+            {text}
+          </p>
+        )}
       </div>
-      {action}
+      {action && <div className="shrink-0 md:mt-[28px]">{action}</div>}
     </div>
   );
 }
 
-/** Outlined pill with a gold arrow block, e.g. "View full fleet →" */
+/** Outlined button with a gold arrow block, e.g. "View full fleet →" (44px tall). */
 export function ArrowButton({ href, children, dark = false }: { href: string; children: ReactNode; dark?: boolean }) {
   return (
     <Link
       href={href}
-      className={`group inline-flex shrink-0 self-start items-stretch overflow-hidden md:self-auto rounded-md border border-gold text-sm font-medium transition ${
+      className={`group inline-flex h-[44px] items-stretch overflow-hidden rounded-[6px] border border-gold text-[16px] font-medium transition ${
         dark ? "bg-black text-white" : "bg-white text-ink"
       }`}
     >
-      <span className="px-4 py-2.5">{children}</span>
-      <span className="flex items-center bg-gold px-3 text-white transition group-hover:bg-gold-dark">
-        <ArrowRight size={16} />
+      <span className="flex items-center pl-[18px] pr-[10px]">{children}</span>
+      <span className="flex w-[44px] items-center justify-center bg-[#C99F36] text-white transition group-hover:bg-gold-hover">
+        <svg width="19" height="14" viewBox="0 0 19 14" fill="none" aria-hidden>
+          <path d="M1 7h16.8M11.1 1 17.2 7l-6.1 6.1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
       </span>
     </Link>
   );
@@ -69,18 +91,20 @@ export function GoldButton({
   href,
   children,
   className = "",
+  type = "button",
 }: {
   href?: string;
   children: ReactNode;
   className?: string;
+  type?: "button" | "submit";
 }) {
-  const cls = `inline-flex items-center justify-center rounded-md bg-gold px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-gold-dark ${className}`;
+  const cls = `inline-flex items-center justify-center bg-gold font-semibold text-white transition hover:bg-gold-hover ${className}`;
   return href ? (
     <Link href={href} className={cls}>
       {children}
     </Link>
   ) : (
-    <button type="button" className={cls}>
+    <button type={type} className={cls}>
       {children}
     </button>
   );
@@ -93,7 +117,6 @@ export function Photo({
   className = "",
   sizes = "(max-width: 768px) 100vw, 33vw",
   priority = false,
-  label,
   position,
 }: {
   src: string | null;
@@ -101,8 +124,6 @@ export function Photo({
   className?: string;
   sizes?: string;
   priority?: boolean;
-  label?: string;
-  /** CSS object-position, e.g. "65% center", to keep the subject in frame when cropped. */
   position?: string;
 }) {
   return (
@@ -118,23 +139,22 @@ export function Photo({
           style={position ? { objectPosition: position } : undefined}
         />
       ) : (
-        <div
-          role="img"
-          aria-label={alt}
-          className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-[radial-gradient(ellipse_at_50%_70%,#3a3226_0%,#141210_55%,#080808_100%)] text-white/25"
-        >
+        <div role="img" aria-label={alt} className="absolute inset-0 flex items-center justify-center bg-[#141210] text-white/25">
           <Car size={40} strokeWidth={1.2} />
-          {label && <span className="px-4 text-center text-[11px] uppercase tracking-widest">{label}</span>}
         </div>
       )}
     </div>
   );
 }
 
-export function Stars({ count = 5, className = "" }: { count?: number; className?: string }) {
+export function Stars({ className = "", size = 11 }: { className?: string; size?: number }) {
   return (
-    <span className={`tracking-[2px] text-gold ${className}`} aria-label={`${count} stars`}>
-      {"★".repeat(count)}
+    <span className={`flex gap-[4px] ${className}`} aria-label="5 stars">
+      {Array.from({ length: 5 }).map((_, i) => (
+        <svg key={i} width={size} height={size} viewBox="0 0 12 12" aria-hidden>
+          <path d="M6 .6 7.6 4l3.8.4-2.8 2.6.8 3.7L6 8.8 2.6 10.7l.8-3.7L.6 4.4 4.4 4 6 .6Z" fill="currentColor" />
+        </svg>
+      ))}
     </span>
   );
 }

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { images } from "@/lib/images";
-import { ArrowButton, Container, Photo, SectionHeading } from "./ui";
+import { ArrowButton, Container, Photo, SectionHeader } from "./ui";
 
 const services = [
   {
@@ -26,7 +26,7 @@ const services = [
   },
   {
     title: "Events & Groups",
-    text: "Multi-vehicle coordination for weddings, corporate events, conferences, and tours.",
+    text: "Multi-vehicle coordination for weddings corporate events, conferences, and tours.",
     price: "Get Quote",
     cta: "Book now →",
     img: images.services.events,
@@ -35,31 +35,31 @@ const services = [
 
 export function Services() {
   return (
-    <section id="services" className="bg-white pb-20 pt-6">
+    <section id="services" className="bg-white pb-[72px] pt-[71px]">
       <Container>
-        <SectionHeading
+        <SectionHeader
           eyebrow="Our Services"
           title="Every journey, covered"
           text="From airport pickups to multi-day chauffeur hire — the right service for every occasion."
           action={<ArrowButton href="#services">View all services</ArrowButton>}
         />
 
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-[37px] grid gap-[20px] sm:grid-cols-2 lg:grid-cols-4">
           {services.map((s) => (
             <article
               key={s.title}
-              className="flex flex-col overflow-hidden rounded-2xl bg-white shadow-[0_8px_24px_rgba(0,0,0,0.08)]"
+              className="flex flex-col overflow-hidden rounded-[14px] bg-white shadow-[0_0_24px_rgba(201,162,39,0.25)] lg:h-[336px]"
             >
               <div className="relative">
-                <Photo src={s.img} alt={s.title} className="aspect-[16/10]" />
-                <span className="absolute bottom-0 left-4 h-[3px] w-10 bg-gold" />
+                <Photo src={s.img} alt={s.title} className="h-[180px]" sizes="(max-width: 1024px) 50vw, 305px" />
+                <span className="absolute left-[20px] top-[166px] h-[3px] w-[40px] bg-gold-dark" />
               </div>
-              <div className="flex flex-1 flex-col p-4">
-                <h3 className="text-[15px] font-semibold text-ink">{s.title}</h3>
-                <p className="mt-2 flex-1 text-[12px] leading-relaxed text-muted">{s.text}</p>
-                <div className="mt-4 flex items-center justify-between text-[12px]">
-                  <span className="font-semibold text-gold">{s.price}</span>
-                  <Link href="#book" className="font-medium text-ink hover:text-gold">
+              <div className="flex flex-1 flex-col px-[20px] pb-[17px] pt-[17px]">
+                <h3 className="text-[18px] font-semibold leading-[22px] text-ink-2">{s.title}</h3>
+                <p className="mt-[10px] flex-1 text-[14px] leading-[20px] tracking-[-0.01em] text-muted">{s.text}</p>
+                <div className="mt-[10px] flex items-center justify-between leading-[20px]">
+                  <span className="text-[15px] font-semibold text-gold-dark">{s.price}</span>
+                  <Link href="#book" className="text-[13px] font-medium text-ink-2 hover:text-gold">
                     {s.cta}
                   </Link>
                 </div>

@@ -1,20 +1,18 @@
 /**
- * Every photo used on the site is listed here. Files live in /public/images.
- *
- * Most photos came from the Figma prototype as 512 px previews. To sharpen one,
- * export the full-size version from Figma and save it over the same file name.
- * Set an entry to `null` to show the dark placeholder instead.
+ * Every photo used on the site. Files live in /public/images and were exported
+ * at 2x from the Figma design ("Homepage - Desktop (1600)").
+ * Set an entry to `null` to show a dark placeholder instead.
  */
 export const images = {
   hero: "/images/hero.jpg" as string | null,
+  logo: "/images/logo.png",
+  logoFooter: "/images/logo-footer.png",
 
   fleet: {
     phantom: "/images/fleet-phantom.jpg" as string | null,
     cullinan: "/images/fleet-cullinan.jpg" as string | null,
     sClass: "/images/fleet-s-class.jpg" as string | null,
     rangeRover: "/images/fleet-range-rover.jpg" as string | null,
-    vClass: "/images/fleet-v-class.jpg" as string | null,
-    sprinter: "/images/fleet-sprinter.jpg" as string | null,
   },
 
   services: {
@@ -42,7 +40,7 @@ export const images = {
     wedding: "/images/testimonial-wedding.jpg" as string | null,
   },
 
-  /** App screenshots shown inside phones ("How it works" and the app promo). */
+  /** App screenshots (phone frame included) for "How it works" and the app promo. */
   phones: {
     trip: "/images/phone-trip.png",
     vehicle: "/images/phone-vehicle.png",

@@ -78,19 +78,19 @@ const right: QA[] = [
 
 function Item({ item, open, onToggle }: { item: QA; open: boolean; onToggle: () => void }) {
   return (
-    <div className="rounded-xl border border-line bg-white shadow-[0_4px_14px_rgba(0,0,0,0.04)]">
+    <div className="rounded-[12px] border border-line bg-white shadow-[0_2px_8px_rgba(0,0,0,0.08)]">
       <button
         type="button"
         onClick={onToggle}
         aria-expanded={open}
-        className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-[15px] font-medium text-ink"
+        className="flex w-full items-center justify-between gap-4 px-[23px] py-[21.5px] text-left text-[17px] font-medium leading-[28px] text-ink md:text-[20px]"
       >
         {item.q}
-        <ChevronDown size={18} className={`shrink-0 transition ${open ? "rotate-180" : ""}`} />
+        <ChevronDown size={20} strokeWidth={2.2} className={`mr-[5px] shrink-0 text-[#1F3584] transition ${open ? "rotate-180" : ""}`} />
       </button>
       <div className={`grid transition-all duration-300 ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
         <div className="overflow-hidden">
-          <p className="px-5 pb-5 text-[13px] leading-relaxed text-muted">{item.a}</p>
+          <p className="-mt-[7px] px-[23px] pb-[23px] text-[16px] leading-[24px] text-muted">{item.a}</p>
         </div>
       </div>
     </div>
@@ -100,7 +100,7 @@ function Item({ item, open, onToggle }: { item: QA; open: boolean; onToggle: () 
 function Column({ items }: { items: QA[] }) {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <div className="space-y-4">
+    <div className="space-y-[16px]">
       {items.map((item, i) => (
         <Item key={item.q} item={item} open={open === i} onToggle={() => setOpen(open === i ? null : i)} />
       ))}
@@ -110,26 +110,28 @@ function Column({ items }: { items: QA[] }) {
 
 export function Faq() {
   return (
-    <section id="faq" className="bg-white py-20">
+    <section id="faq" className="bg-[#FCFCFC] pb-[96px] pt-[72px] md:pt-[95px]">
       <Container>
-        <div className="mx-auto max-w-xl text-center">
-          <Eyebrow className="!tracking-normal">FAQ&apos;s</Eyebrow>
-          <h2 className="mt-3 text-3xl font-semibold tracking-tight text-ink md:text-[34px]">
+        <div className="mx-auto max-w-[800px] text-center">
+          <Eyebrow className="!text-[#A1802B] !normal-case">FAQ&apos;s</Eyebrow>
+          <h2 className="mt-[16px] text-[30px] font-semibold leading-[38px] tracking-[-0.01em] text-ink md:text-[40px] md:leading-[48px] md:tracking-normal">
             Frequently Asked Questions
           </h2>
-          <p className="mt-3 text-[14px] text-muted">
+          <p className="mt-[17px] text-[16px] leading-[26px] text-muted md:text-[18px] md:leading-[28px]">
             Find answers to the most common questions about our premium chauffeur services, corporate travel, and
             booking policies.
           </p>
         </div>
 
-        <div className="mt-10 grid items-start gap-4 lg:grid-cols-2 lg:gap-6">
+        <div className="mt-[64px] grid items-start gap-[16px] lg:grid-cols-2 lg:gap-[48px]">
           <Column items={left} />
           <Column items={right} />
         </div>
 
-        <div className="mt-12 flex justify-center">
-          <GoldButton href="#faq">View All FAQs</GoldButton>
+        <div className="mt-[96px] flex justify-center">
+          <GoldButton href="#faq" className="h-[52px] w-[170px] rounded-[12px] !bg-gold-dark text-[17px]">
+            View All FAQs
+          </GoldButton>
         </div>
       </Container>
     </section>
