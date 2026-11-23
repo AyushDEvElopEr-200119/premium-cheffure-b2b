@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
+import { AccountButton } from "./auth/AccountButton";
 
 const nav = [
   { label: "Home", href: "/", active: true },
@@ -46,7 +47,7 @@ export function Header() {
           <Image src="/images/logo.png" alt="Premium Transfers" width={139} height={42} priority className="h-[42px] w-[139px]" />
         </Link>
 
-        <nav className="absolute left-[304px] top-0 hidden h-[60px] items-center gap-[29px] lg:flex" aria-label="Main">
+        <nav className="absolute left-[190px] top-0 hidden h-[60px] items-center gap-[20px] lg:flex xl:left-[304px] xl:gap-[29px]" aria-label="Main">
           {nav.map((item) => (
             <div key={item.label} className="group relative flex h-full items-center">
               <Link
@@ -74,18 +75,15 @@ export function Header() {
           ))}
         </nav>
 
-        <a
-          href="tel:+442079460958"
-          className="absolute left-[1017px] top-0 hidden h-[60px] items-center gap-[7px] text-[13px] font-medium tracking-[-0.01em] text-muted lg:flex"
-        >
-          <PhoneIcon /> +44 20 7946 0958
-        </a>
-        <Link
-          href="#login"
-          className="absolute right-5 top-[11px] hidden h-[38px] w-[88px] items-center justify-center rounded-[19px] bg-ink-2 text-[14px] font-medium text-white hover:bg-ink lg:flex"
-        >
-          Log in
-        </Link>
+        {/* Phone + account sit together on the right, so a wider signed-in button pushes the phone left
+            instead of overlapping it. Signed out, this puts the phone at x 1017 as in the design. */}
+        <div className="absolute right-5 top-0 hidden h-[60px] items-center gap-[21.5px] lg:flex">
+          {/* Below 1280px there's no room for menu + phone + account, so the phone hides (it's in the mobile menu). */}
+          <a href="tel:+442079460958" className="hidden items-center gap-[7px] whitespace-nowrap text-[13px] font-medium tracking-[-0.01em] text-muted xl:flex">
+            <PhoneIcon /> +44 20 7946 0958
+          </a>
+          <AccountButton loginClassName="flex h-[38px] w-[88px] items-center justify-center rounded-[19px] bg-ink-2 text-[14px] font-medium text-white hover:bg-ink" />
+        </div>
 
         <button
           type="button"
@@ -109,9 +107,7 @@ export function Header() {
             <a href="tel:+442079460958" className="flex items-center gap-1.5 text-sm text-muted">
               <PhoneIcon /> +44 20 7946 0958
             </a>
-            <Link href="#login" className="rounded-full bg-ink-2 px-5 py-2 text-sm text-white">
-              Log in
-            </Link>
+            <AccountButton loginClassName="rounded-full bg-ink-2 px-5 py-2 text-sm text-white" />
           </div>
         </div>
       )}

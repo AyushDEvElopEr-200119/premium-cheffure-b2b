@@ -194,11 +194,15 @@ export function MultiDayBooking() {
   const initialStart = /^\d{4}-\d{2}-\d{2}$/.test(params.get("start") ?? "") ? (params.get("start") as string) : "2026-08-14";
 
   const [start, setStart] = useState(initialStart);
-  const [end, setEnd] = useState(addDays(initialStart, 2));
+  const paramEnd = params.get("end") ?? "";
+  const [end, setEnd] = useState(/^\d{4}-\d{2}-\d{2}$/.test(paramEnd) && paramEnd >= initialStart ? paramEnd : addDays(initialStart, 2));
+  const paramTime = params.get("time") ?? "";
+  // Day-1 pickup time, from the hero's Time field.
+  const [startTime, setStartTime] = useState(/^\d{2}:\d{2}$/.test(paramTime) ? paramTime : DAY_START);
   const [pickup, setPickup] = useState(params.get("pickup") || "Heathrow Airport, Terminal 5");
   const [returnToPickup, setReturnToPickup] = useState(true);
   const [passengers, setPassengers] = useState(Number(params.get("pax")) || 2);
-  const [bags, setBags] = useState(2);
+  const [bags, setBags] = useState(Number(params.get("bags")) || 2);
   const [hours, setHours] = useState(8);
   const [tripType, setTripType] = useState(TRIP_TYPES[0]);
   const [stops, setStops] = useState<Record<string, Stop[]>>({});
@@ -214,6 +218,7 @@ export function MultiDayBooking() {
     if (!d) return;
     setStart(d.start);
     setEnd(d.end);
+    setStartTime(d.startTime ?? DAY_START);
     setPickup(d.pickup);
     setReturnToPickup(d.returnToPickup);
     setPassengers(d.passengers);
@@ -251,7 +256,7 @@ export function MultiDayBooking() {
     setEditor({ day, id });
   };
   /** Default arrival: 90 minutes after the previous stop (or after the 09:00 pickup on day 1). */
-  const nextTime = (list: Stop[], i: number) => addHours(list.at(-1)?.time ?? (i === 0 ? DAY_START : "08:00"), 1.5);
+  const nextTime = (list: Stop[], i: number) => addHours(list.at(-1)?.time ?? (i === 0 ? startTime : "08:00"), 1.5);
   const saveStop = (day: string, stop: Stop) => {
     setStops((s) => {
       const list = s[day] ?? [];
@@ -268,6 +273,7 @@ export function MultiDayBooking() {
     saveDraft({
       kind: "multi-day",
       start,
+      startTime,
       end: days.at(-1) as string,
       days,
       pickup,
@@ -442,7 +448,7 @@ export function MultiDayBooking() {
                   <div className="mt-[18px] space-y-[26px]">
                     {first && (
                       <TimelineRow
-                        time={fmtTime(DAY_START)}
+                        time={fmtTime(startTime)}
                         title={pickup || "Pickup location"}
                         badge="Primary Pickup"
                         sub="Primary Pickup Location"
@@ -511,7 +517,7 @@ export function MultiDayBooking() {
 
                     {last && returnToPickup && !hasFinalDropOff && (
                       <TimelineRow
-                        time={fmtTime(addHours(DAY_START, hours))}
+                        time={fmtTime(addHours(startTime, hours))}
                         title={pickup || "Pickup location"}
                         badge="Return to pickup location"
                         sub="Final Drop-off for flight departure"

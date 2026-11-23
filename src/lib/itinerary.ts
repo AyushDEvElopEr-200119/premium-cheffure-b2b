@@ -45,10 +45,10 @@ export function dayRoute(draft: MultiDayDraft, i: number): RouteStop[] {
   const prevOvernight = i > 0 ? draft.overnight[draft.days[i - 1]] : undefined;
   // A day that already begins with a "Start from overnight" stop doesn't need the automatic start row.
   const start = list[0]?.type === "Start from overnight" ? undefined : i === 0 ? draft.pickup : prevOvernight;
-  const route: RouteStop[] = [...(start ? [{ time: DAY_START, place: start }] : []), ...list.map((s) => ({ time: s.time, place: s.place }))];
+  const route: RouteStop[] = [...(start ? [{ time: i === 0 ? (draft.startTime ?? DAY_START) : DAY_START, place: start }] : []), ...list.map((s) => ({ time: s.time, place: s.place }))];
   const finalDropOff = list.some((s) => s.type === "Final Drop-off");
   if (last && draft.returnToPickup && !finalDropOff && draft.pickup) {
-    const [h, m] = DAY_START.split(":").map(Number);
+    const [h, m] = (draft.startTime ?? DAY_START).split(":").map(Number);
     route.push({ time: `${String(h + draft.hours).padStart(2, "0")}:${String(m).padStart(2, "0")}`, place: draft.pickup });
   }
   return route;

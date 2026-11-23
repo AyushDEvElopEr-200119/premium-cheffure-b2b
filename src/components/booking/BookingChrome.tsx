@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Check, ChevronDown, Phone } from "lucide-react";
+import { AccountButton } from "@/components/auth/AccountButton";
 
 /** Booking-flow chrome (header, progress stepper, footer). Values from the 1600px booking design. */
 
@@ -36,9 +37,7 @@ export function BookingHeader() {
           <a href="tel:+442079460958" className="hidden items-center gap-[7px] text-[13px] font-medium text-muted md:flex">
             <Phone size={15} strokeWidth={1.6} /> +44 20 7946 0958
           </a>
-          <Link href="/#login" className="rounded-full bg-ink-2 px-[23px] py-[9px] text-[14px] font-semibold text-white hover:bg-ink">
-            Log in
-          </Link>
+          <AccountButton loginClassName="rounded-full bg-ink-2 px-[23px] py-[9px] text-[14px] font-semibold text-white hover:bg-ink" />
         </div>
       </div>
     </header>

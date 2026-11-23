@@ -8,6 +8,7 @@ import type { Stop } from "@/components/booking/StopEditor";
 export type MultiDayDraft = {
   kind: "multi-day";
   start: string; // ISO date
+  startTime?: string; // HH:MM day-1 pickup time (09:00 when not set)
   end: string; // ISO date
   days: string[]; // ISO dates
   pickup: string;
