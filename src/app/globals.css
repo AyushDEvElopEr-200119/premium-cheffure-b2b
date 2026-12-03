@@ -145,3 +145,22 @@ body {
     animation: none;
   }
 }
+
+/* ---------- Auth brand panel (src/components/auth/BrandPanel.tsx) ---------- */
+@keyframes pt-float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+.pt-float {
+  animation: pt-float-y 6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pt-float {
+    animation: none;
+  }
+}

@@ -1,94 +1,59 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { Check, Eye, EyeOff, Info } from "lucide-react";
-import { AppStoreBadge, GooglePlayBadge } from "@/components/StoreBadges";
+import { BrandBackdrop } from "./BrandPanel";
 
-/* Shared pieces for the auth screens. Values from the 1600px "Welcome Back" / "Create Your Account" designs. */
+/* Shared pieces for the auth screens (login, sign-up, email and password flows). */
 
 export function AuthShell({
-  image = "/images/auth/login.jpg",
   legal = true,
   children,
 }: {
-  image?: string;
   /** The "By signing in, you agree…" line at the foot of the form column. */
   legal?: boolean;
   children: React.ReactNode;
 }) {
   return (
-    <div className="grid min-h-screen bg-white lg:h-screen lg:grid-cols-2 lg:overflow-hidden">
-      {/* Brand panel: the photo takes whatever height the copy leaves, so the two never overlap. */}
-      <aside className="relative hidden flex-col overflow-hidden bg-[#0B0B0A] lg:flex">
-        <div className="relative min-h-0 flex-1 [mask-image:linear-gradient(to_bottom,#000_80%,transparent)]">
-          <Image src={image} alt="" fill priority sizes="50vw" className="object-cover object-[center_75%]" />
-          <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(0,0,0,0.25),transparent_30%)]" />
-        </div>
-        <Link href="/" aria-label="Premium Transfers home" className="absolute left-[64px] top-[clamp(32px,6.2vh,62px)]">
-          <Image src="/images/logo.png" alt="Premium Transfers" width={128} height={36} className="h-[36px] w-[128px]" />
-        </Link>
-        <div className="relative shrink-0 px-[60px] pb-[clamp(32px,6vh,60px)] pt-[12px]">
-          <p className="text-[38px] font-medium leading-[44px] tracking-[-0.01em] text-white">
-            Arrive with <span className="font-semibold text-gold">distinction</span>
-          </p>
-          <p className="mt-[10px] text-[16px] text-white/75">London&apos;s premier chauffeur service. Fixed pricing. Zero compromise.</p>
-          <ul className="mt-[22px] flex flex-wrap gap-[12px]">
-            {["TfL Licensed", "4.9★ Google", "24/7 Service"].map((t) => (
-              <li key={t} className="rounded-full bg-[#F5F0E6] px-[12px] py-[5px] text-[12px] font-medium text-ink">
-                {t}
-              </li>
-            ))}
-          </ul>
-          <p className="mt-[30px] text-[13px] font-medium uppercase tracking-[0.04em] text-white/80">For Users</p>
-          <div className="mt-[12px] flex gap-[12px]">
-            <GooglePlayBadge small />
-            <AppStoreBadge small />
-          </div>
-        </div>
-      </aside>
+    <div className="relative min-h-screen overflow-x-hidden bg-[#0A0A09] lg:h-screen lg:overflow-hidden">
+      <BrandBackdrop />
 
-      {/* Form column */}
-      {/* On desktop only this column scrolls (if the window is very short); the page itself never does. */}
-      <main className="relative flex flex-col px-5 pb-[24px] pt-[32px] sm:px-10 lg:h-screen lg:overflow-y-auto lg:pt-[clamp(32px,8.4vh,84px)]">
-        <Link href="/" aria-label="Premium Transfers home" className="mb-[40px] lg:hidden">
-          <Image src="/images/logo.png" alt="Premium Transfers" width={128} height={36} className="h-[36px] w-[128px]" />
-        </Link>
-        <div className="mx-auto w-full max-w-[480px] flex-1">{children}</div>
-        {legal && (
-          <p className="mx-auto mt-[24px] max-w-[480px] shrink-0 text-center text-[12px] text-muted">
-            By signing in, you agree to our{" "}
-            <Link href="#" className="text-gold underline underline-offset-2">
-              Terms of Service
-            </Link>{" "}
-            and{" "}
-            <Link href="#" className="text-gold underline underline-offset-2">
-              Privacy Policy
-            </Link>
-          </p>
-        )}
+      {/* Card column. On desktop only this column scrolls (if the window is very short); the page itself never does. */}
+      <main className="relative z-10 flex min-h-screen flex-col px-4 pb-[24px] pt-[200px] sm:px-10 lg:ml-auto lg:h-screen lg:min-h-0 lg:w-[min(50%,660px)] lg:overflow-y-auto lg:px-[clamp(24px,4vw,64px)] lg:pb-[clamp(12px,3vh,32px)] lg:pt-[clamp(72px,10vh,96px)]">
+        <div className="mx-auto my-auto w-full max-w-[460px]">
+          <div className="rounded-[28px] border border-white/10 bg-[linear-gradient(180deg,#FFFCF5_0%,#FFFFFF_35%)] px-[22px] py-[28px] shadow-[0_40px_120px_-24px_rgba(0,0,0,0.85),0_0_0_1px_rgba(201,160,54,0.12)] sm:px-[40px] lg:py-[clamp(24px,4.4vh,40px)]">
+            {children}
+          </div>
+          {legal && (
+            <p className="mt-[16px] text-center text-[12px] text-white/45 lg:mt-[clamp(10px,2vh,18px)]">
+              By signing in, you agree to our{" "}
+              <Link href="#" className="font-medium text-white/80 underline decoration-white/25 underline-offset-2 hover:decoration-gold">
+                Terms of Service
+              </Link>{" "}
+              and{" "}
+              <Link href="#" className="font-medium text-white/80 underline decoration-white/25 underline-offset-2 hover:decoration-gold">
+                Privacy Policy
+              </Link>
+            </p>
+          )}
+        </div>
       </main>
     </div>
   );
 }
 
-export function AuthHeading({ title, sub, tab = true }: { title: string; sub: React.ReactNode; tab?: boolean }) {
+export function AuthHeading({ title, sub }: { title: string; sub: React.ReactNode }) {
   return (
     <>
-      <h1 className="text-[32px] font-bold leading-[40px] tracking-[-0.01em] text-ink">{title}</h1>
-      <p className="mt-[8px] text-[16px] text-muted">{sub}</p>
-      {tab && (
-        <div className="mt-[28px] inline-block border-b-2 border-gold pb-[8px] text-[15px] font-medium text-ink" role="presentation">
-          Personal
-        </div>
-      )}
+      <h1 className="text-[34px] font-semibold leading-[40px] tracking-[-0.025em] text-ink">{title}</h1>
+      <p className="mt-[10px] text-[16px] leading-[24px] text-muted">{sub}</p>
     </>
   );
 }
 
 export const inputCls =
-  "h-[48px] w-full rounded-[6px] border border-line bg-white px-[15px] text-[15px] text-ink outline-none transition placeholder:text-[#9C948C] focus:border-gold aria-[invalid=true]:border-[#DC6B4A]";
+  "h-[50px] w-full rounded-[12px] border border-line bg-white px-[16px] text-[15px] text-ink shadow-[0_1px_2px_rgba(16,16,15,0.04)] outline-none transition placeholder:text-stone hover:border-[#D6D3CF] focus:border-gold focus:ring-4 focus:ring-gold/15 aria-[invalid=true]:border-[#DC6B4A] aria-[invalid=true]:ring-[#DC6B4A]/15";
 
 export function Field({
   id,
@@ -105,7 +70,7 @@ export function Field({
 }) {
   return (
     <div>
-      <label htmlFor={id} className="mb-[8px] block text-[14px] font-medium text-ink">
+      <label htmlFor={id} className="mb-[8px] block text-[13px] font-semibold tracking-[0.01em] text-ink">
         {label}
         {required && <span className="ml-[4px] text-gold">*</span>}
       </label>
@@ -166,7 +131,7 @@ export function CheckRow({ checked, onChange, children, invalid }: { checked: bo
       <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className="peer sr-only" aria-invalid={invalid} />
       <span
         aria-hidden
-        className={`flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-[4px] border transition peer-focus-visible:ring-2 peer-focus-visible:ring-gold/40 ${
+        className={`flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-[5px] border transition peer-focus-visible:ring-2 peer-focus-visible:ring-gold/40 ${
           checked ? "border-gold bg-gold text-white" : invalid ? "border-[#DC6B4A] bg-white" : "border-line bg-white"
         }`}
       >
@@ -182,7 +147,7 @@ export function PrimaryButton({ children, busy, ...rest }: React.ButtonHTMLAttri
     <button
       {...rest}
       disabled={busy || rest.disabled}
-      className={`flex h-[48px] w-full items-center justify-center gap-[8px] rounded-[6px] bg-gold text-[16px] font-medium text-white transition hover:bg-gold-hover disabled:cursor-not-allowed disabled:opacity-70 ${rest.className ?? ""}`}
+      className={`flex h-[50px] w-full items-center justify-center gap-[8px] rounded-[12px] bg-[linear-gradient(180deg,#D4AE4A_0%,#C9A036_100%)] text-[16px] font-semibold text-white shadow-[0_1px_0_rgba(255,255,255,0.35)_inset,0_8px_20px_-6px_rgba(201,160,54,0.6)] transition hover:brightness-[1.04] hover:shadow-[0_1px_0_rgba(255,255,255,0.35)_inset,0_12px_28px_-6px_rgba(201,160,54,0.7)] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-70 ${rest.className ?? ""}`}
     >
       {busy && <span className="h-[16px] w-[16px] animate-spin rounded-full border-2 border-white/40 border-t-white" aria-hidden />}
       {children}
@@ -195,7 +160,7 @@ export function PrimaryLink({ href, children, className = "" }: { href: string; 
   return (
     <Link
       href={href}
-      className={`flex h-[48px] w-full items-center justify-center rounded-[6px] bg-gold text-[16px] font-medium text-white transition hover:bg-gold-hover ${className}`}
+      className={`flex h-[50px] w-full items-center justify-center rounded-[12px] bg-[linear-gradient(180deg,#D4AE4A_0%,#C9A036_100%)] text-[16px] font-semibold text-white shadow-[0_1px_0_rgba(255,255,255,0.35)_inset,0_8px_20px_-6px_rgba(201,160,54,0.6)] transition hover:brightness-[1.04] ${className}`}
     >
       {children}
     </Link>
@@ -224,12 +189,12 @@ function AppleIcon() {
 export function SocialSignIn({ onUnavailable }: { onUnavailable: (provider: string) => void }) {
   return (
     <>
-      <div className="mt-[30px] flex items-center gap-[16px] text-[12px] text-muted">
+      <div className="mt-[28px] flex items-center gap-[16px] text-[12px] font-medium uppercase tracking-[0.08em] text-stone lg:mt-[clamp(18px,3vh,28px)]">
         <span className="h-px flex-1 bg-line" />
         or continue with
         <span className="h-px flex-1 bg-line" />
       </div>
-      <div className="mt-[20px] grid grid-cols-2 gap-[20px]">
+      <div className="mt-[18px] grid grid-cols-2 gap-[12px] lg:mt-[clamp(14px,2vh,18px)]">
         {[
           { name: "Google", icon: <GoogleIcon /> },
           { name: "Apple", icon: <AppleIcon /> },
@@ -238,7 +203,7 @@ export function SocialSignIn({ onUnavailable }: { onUnavailable: (provider: stri
             key={p.name}
             type="button"
             onClick={() => onUnavailable(p.name)}
-            className="flex h-[44px] items-center justify-center gap-[10px] rounded-[6px] border border-line bg-white text-[15px] font-medium text-ink transition hover:border-gold"
+            className="flex h-[48px] items-center justify-center gap-[10px] rounded-[12px] border border-line bg-white text-[15px] font-medium text-ink shadow-[0_1px_2px_rgba(16,16,15,0.04)] transition hover:-translate-y-px hover:border-[#D6D3CF] hover:shadow-[0_6px_16px_-8px_rgba(16,16,15,0.25)]"
           >
             {p.icon} {p.name}
           </button>
@@ -252,7 +217,7 @@ export function Notice({ children, tone = "info" }: { children: React.ReactNode;
   return (
     <p
       role={tone === "error" ? "alert" : "status"}
-      className={`mt-[16px] flex gap-[8px] rounded-[6px] border px-[14px] py-[10px] text-[13px] leading-[19px] ${
+      className={`mt-[16px] flex gap-[8px] rounded-[12px] border px-[14px] py-[10px] text-[13px] leading-[19px] ${
         tone === "error" ? "border-[#F3C4B5] bg-[#FDF2EE] text-[#9A3412]" : "border-gold/40 bg-[#FFFBEB] text-ink"
       }`}
     >
@@ -312,7 +277,7 @@ export function OtpInput({
           autoFocus={autoFocus && i === 0}
           aria-label={`Digit ${i + 1}`}
           aria-invalid={invalid}
-          className="h-[56px] w-full min-w-0 max-w-[64px] rounded-[8px] border border-line bg-white text-center text-[22px] font-semibold text-ink outline-none transition focus:border-gold aria-[invalid=true]:border-[#DC6B4A]"
+          className="h-[58px] w-full min-w-0 max-w-[64px] rounded-[12px] border border-line bg-white text-center text-[22px] font-semibold text-ink shadow-[0_1px_2px_rgba(16,16,15,0.04)] outline-none transition focus:border-gold focus:ring-4 focus:ring-gold/15 aria-[invalid=true]:border-[#DC6B4A]"
         />
       ))}
     </div>
@@ -321,5 +286,5 @@ export function OtpInput({
 
 /** Round icon badge used at the top of the email/status screens. */
 export function StatusIcon({ children }: { children: React.ReactNode }) {
-  return <span className="flex h-[64px] w-[64px] items-center justify-center rounded-full bg-[#F5EEDC] text-gold">{children}</span>;
+  return <span className="flex h-[64px] w-[64px] items-center justify-center rounded-[18px] bg-[linear-gradient(180deg,#FBF4E2,#F3E7C6)] text-gold-dark shadow-[0_8px_20px_-10px_rgba(201,160,54,0.6)]">{children}</span>;
 }

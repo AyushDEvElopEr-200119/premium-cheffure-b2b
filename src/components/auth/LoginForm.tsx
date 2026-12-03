@@ -140,7 +140,7 @@ export function LoginForm() {
   return (
     <>
       <AuthHeading title="Welcome Back" sub="Sign in to manage your bookings and account" />
-      <form onSubmit={sendCode} noValidate className="mt-[36px] space-y-[24px]">
+      <form onSubmit={sendCode} noValidate className="mt-[36px] space-y-[24px] lg:mt-[clamp(20px,3.6vh,36px)]">
         <div>
           <Field id="login-email" label="Email Address" required error={emailError ?? undefined}>
             <input
@@ -175,7 +175,7 @@ export function LoginForm() {
 
       <SocialSignIn onUnavailable={(p) => setNotice(`Sign in with ${p} isn't connected yet.`)} />
 
-      <p className="mt-[32px] text-center text-[15px] text-muted">
+      <p className="mt-[32px] text-center text-[15px] text-muted lg:mt-[clamp(18px,3.2vh,32px)]">
         Don&apos;t have an account?{" "}
         <Link href="/signup" className="ml-[4px] font-medium text-gold-dark hover:underline">
           Sign Up

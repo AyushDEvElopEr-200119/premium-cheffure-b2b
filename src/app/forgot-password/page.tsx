@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Forgot Password | Premium Transfers"
 
 export default function Page() {
   return (
-    <AuthShell image="/images/auth/login.jpg">
+    <AuthShell>
       <Suspense>
         <ForgotPassword />
       </Suspense>

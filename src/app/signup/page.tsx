@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Create Account | Premium Transfers",
 
 export default function SignUpPage() {
   return (
-    <AuthShell image="/images/auth/signup.jpg" legal={false}>
+    <AuthShell legal={false}>
       <SignUpForm />
     </AuthShell>
   );

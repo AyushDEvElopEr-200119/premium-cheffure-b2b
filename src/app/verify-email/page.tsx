@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Verify Your Email | Premium Transfer
 
 export default function Page() {
   return (
-    <AuthShell image="/images/auth/signup.jpg">
+    <AuthShell>
       <Suspense>
         <VerifyEmail />
       </Suspense>
